@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowSuite Demo - Experience AI Business Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .demo-screen { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+        .sidebar { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">FlowSuite</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="features.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Features</a>
+                        <a href="pricing.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Pricing</a>
+                        <button onclick="location.href='pricing.html'" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Subscribe Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Interface -->
+    <section class="pt-16 min-h-screen">
+        <div class="flex h-screen">
+            <!-- Sidebar -->
+            <div class="sidebar w-64 text-white p-6">
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold mb-2">FlowSuite Demo</h2>
+                    <p class="text-gray-400 text-sm">Experience AI automation</p>
+                </div>
+                
+                <nav class="space-y-2">
+                    <button onclick="showDemo('dashboard')" class="demo-nav w-full text-left px-4 py-3 rounded-lg bg-indigo-600 text-white">
+                        <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                    </button>
+                    <button onclick="showDemo('crm')" class="demo-nav w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-users mr-3"></i>Smart CRM
+                    </button>
+                    <button onclick="showDemo('projects')" class="demo-nav w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-tasks mr-3"></i>Projects
+                    </button>
+                    <button onclick="showDemo('invoicing')" class="demo-nav w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-file-invoice-dollar mr-3"></i>Invoicing
+                    </button>
+                    <button onclick="showDemo('ai')" class="demo-nav w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-robot mr-3"></i>AI Assistant
+                    </button>
+                </nav>
+
+                <div class="mt-auto pt-8">
+                    <div class="bg-indigo-600 rounded-lg p-4 text-center">
+                        <p class="text-sm mb-2">Ready to get started?</p>
+                        <button onclick="location.href='pricing.html'" class="w-full bg-white text-indigo-600 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Subscribe Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 demo-screen">
+                <!-- Dashboard Demo -->
+                <div id="dashboard-demo" class="demo-content p-8 h-full overflow-auto">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-white mb-2">Business Dashboard</h1>
+                        <p class="text-gray-300">Real-time insights and AI-powered recommendations</p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-users text-3xl text-indigo-400"></i>
+                                <span class="text-green-400 text-sm">+12%</span>
+                            </div>
+                            <div class="text-2xl font-bold text-white mb-1">247</div>
+                            <div class="text-gray-300 text-sm">Active Contacts</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-tasks text-3xl text-green-400"></i>
+                                <span class="text-green-400 text-sm">+8%</span>
+                            </div>
+                            <div class="text-2xl font-bold text-white mb-1">89</div>
+                            <div class="text-gray-300 text-sm">Active Tasks</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-dollar-sign text-3xl text-yellow-400"></i>
+                                <span class="text-green-400 text-sm">+23%</span>
+                            </div>
+                            <div class="text-2xl font-bold text-white mb-1">$24.7K</div>
+                            <div class="text-gray-300 text-sm">Monthly Revenue</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-clock text-3xl text-purple-400"></i>
+                                <span class="text-green-400 text-sm">+15%</span>
+                            </div>
+                            <div class="text-2xl font-bold text-white mb-1">22h</div>
+                            <div class="text-gray-300 text-sm">Time Saved/Week</div>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations -->
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl p-6 mb-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-robot text-2xl text-white mr-3 pulse"></i>
+                            <h3 class="text-xl font-bold text-white">AI Business Insights</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white/20 rounded-lg p-4">
+                                <div class="text-white font-semibold mb-1">🚀 Automation Opportunity</div>
+                                <div class="text-indigo-100 text-sm">I've detected you spend 8 hours/week on repetitive email tasks. I can automate this and save you $2,400/month.</div>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-4">
+                                <div class="text-white font-semibold mb-1">💰 Revenue Insight</div>
+                                <div class="text-indigo-100 text-sm">Your conversion rate increased 18% this month. The AI suggests focusing on the new lead source that's driving this growth.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                        <h3 class="text-xl font-bold text-white mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-white text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold">Project Alpha completed</div>
+                                    <div class="text-gray-300 text-sm">AI automatically sent completion email to client</div>
+                                </div>
+                                <div class="text-gray-400 text-sm">2m ago</div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold">Invoice #1247 sent</div>
+                                    <div class="text-gray-300 text-sm">Auto-generated and sent to Acme Corp</div>
+                                </div>
+                                <div class="text-gray-400 text-sm">15m ago</div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-plus text-white text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold">New lead captured</div>
+                                    <div class="text-gray-300 text-sm">AI enriched contact info and added to CRM</div>
+                                </div>
+                                <div class="text-gray-400 text-sm">1h ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRM Demo -->
+                <div id="crm-demo" class="demo-content p-8 h-full overflow-auto hidden">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-white mb-2">Smart CRM</h1>
+                        <p class="text-gray-300">AI-powered customer relationship management</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="text-indigo-400 text-sm mb-1">Total Contacts</div>
+                            <div class="text-3xl font-bold text-white">1,247</div>
+                            <div class="text-green-400 text-sm">+23 this week</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="text-green-400 text-sm mb-1">Active Deals</div>
+                            <div class="text-3xl font-bold text-white">89</div>
+                            <div class="text-green-400 text-sm">$127K value</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="text-yellow-400 text-sm mb-1">Conversion Rate</div>
+                            <div class="text-3xl font-bold text-white">23.4%</div>
+                            <div class="text-green-400 text-sm">+2.1% vs last month</div>
+                        </div>
+                    </div>
+
+                    <!-- Contact List -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-white">Recent Contacts</h3>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>Add Contact
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4 p-4 bg-white/5 rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=face" alt="Contact" class="w-12 h-12 rounded-full">
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold">John Smith</div>
+                                    <div class="text-gray-300 text-sm">CEO, TechCorp</div>
+                                    <div class="text-gray-400 text-xs">AI enriched: +1 more contact detail</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-green-400 text-sm">Hot Lead</div>
+                                    <div class="text-gray-400 text-xs">2 days ago</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 bg-white/5 rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=48&h=48&fit=crop&crop=face" alt="Contact" class="w-12 h-12 rounded-full">
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold">Sarah Johnson</div>
+                                    <div class="text-gray-300 text-sm">Marketing Director</div>
+                                    <div class="text-gray-400 text-xs">AI enriched: Social profiles added</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-yellow-400 text-sm">Warm Lead</div>
+                                    <div class="text-gray-400 text-xs">1 week ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Demo -->
+                <div id="projects-demo" class="demo-content p-8 h-full overflow-auto hidden">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-white mb-2">Project Management</h1>
+                        <p class="text-gray-300">AI-powered project automation and tracking</p>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center">
+                            <div class="text-3xl font-bold text-white mb-2">12</div>
+                            <div class="text-gray-300 text-sm">Active Projects</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center">
+                            <div class="text-3xl font-bold text-white mb-2">89</div>
+                            <div class="text-gray-300 text-sm">Total Tasks</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center">
+                            <div class="text-3xl font-bold text-white mb-2">94%</div>
+                            <div class="text-gray-300 text-sm">On-Time Rate</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center">
+                            <div class="text-3xl font-bold text-white mb-2">4.8</div>
+                            <div class="text-gray-300 text-sm">Team Rating</div>
+                        </div>
+                    </div>
+
+                    <!-- Project Board -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                        <h3 class="text-xl font-bold text-white mb-6">AI-Optimized Task Board</h3>
+                        <div class="grid grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="text-gray-300 font-semibold mb-4 flex items-center">
+                                    <div class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></div>
+                                    To Do (AI Prioritized)
+                                </h4>
+                                <div class="space-y-3">
+                                    <div class="bg-white/10 rounded-lg p-4">
+                                        <div class="text-white font-semibold mb-2">Website Redesign</div>
+                                        <div class="text-gray-300 text-sm mb-2">AI Priority: High | Due: 3 days</div>
+                                        <div class="flex items-center space-x-2">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=24&h=24&fit=crop&crop=face" alt="User" class="w-6 h-6 rounded-full">
+                                            <span class="text-gray-400 text-xs">John Smith</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-lg p-4">
+                                        <div class="text-white font-semibold mb-2">Marketing Campaign</div>
+                                        <div class="text-gray-300 text-sm mb-2">AI Priority: Medium | Due: 1 week</div>
+                                        <div class="flex items-center space-x-2">
+                                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=24&h=24&fit=crop&crop=face" alt="User" class="w-6 h-6 rounded-full">
+                                            <span class="text-gray-400 text-xs">Sarah Johnson</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-300 font-semibold mb-4 flex items-center">
+                                    <div class="w-3 h-3 bg-blue-400 rounded-full mr-2"></div>
+                                    In Progress
+                                </h4>
+                                <div class="space-y-3">
+                                    <div class="bg-white/10 rounded-lg p-4">
+                                        <div class="text-white font-semibold mb-2">Client Proposal</div>
+                                        <div class="text-gray-300 text-sm mb-2">65% complete | Due: tomorrow</div>
+                                        <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                                            <div class="bg-blue-500 h-2 rounded-full" style="width: 65%"></div>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=24&h=24&fit=crop&crop=face" alt="User" class="w-6 h-6 rounded-full">
+                                            <span class="text-gray-400 text-xs">David Rodriguez</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-300 font-semibold mb-4 flex items-center">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full mr-2"></div>
+                                    Completed
+                                </h4>
+                                <div class="space-y-3">
+                                    <div class="bg-white/10 rounded-lg p-4 opacity-75">
+                                        <div class="text-white font-semibold mb-2">Logo Design</div>
+                                        <div class="text-gray-300 text-sm mb-2">Completed 2 days ago</div>
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-check text-green-400 text-xs"></i>
+                                            <span class="text-green-400 text-xs">AI auto-completed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoicing Demo -->
+                <div id="invoicing-demo" class="demo-content p-8 h-full overflow-auto hidden">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-white mb-2">Smart Invoicing</h1>
+                        <p class="text-gray-300">Automated billing and payment tracking</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="text-green-400 text-sm mb-1">Paid This Month</div>
+                            <div class="text-3xl font-bold text-white">$18.4K</div>
+                            <div class="text-green-400 text-sm">+15% vs last month</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="text-yellow-400 text-sm mb-1">Pending</div>
+                            <div class="text-3xl font-bold text-white">$6.2K</div>
+                            <div class="text-yellow-400 text-sm">7 invoices</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <div class="text-blue-400 text-sm mb-1">Avg. Payment Time</div>
+                            <div class="text-3xl font-bold text-white">12 days</div>
+                            <div class="text-green-400 text-sm">-3 days improvement</div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice List -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-white">Recent Invoices</h3>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>Create Invoice
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-white/5 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-check text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-semibold">Invoice #1246</div>
+                                        <div class="text-gray-300 text-sm">Acme Corporation</div>
+                                        <div class="text-gray-400 text-xs">AI auto-generated and sent</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-white font-bold">$4,500</div>
+                                    <div class="text-green-400 text-sm">Paid</div>
+                                    <div class="text-gray-400 text-xs">2 days ago</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-white/5 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-clock text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-semibold">Invoice #1247</div>
+                                        <div class="text-gray-300 text-sm">TechStart Inc.</div>
+                                        <div class="text-gray-400 text-xs">Payment reminder sent by AI</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-white font-bold">$3,200</div>
+                                    <div class="text-yellow-400 text-sm">Pending</div>
+                                    <div class="text-gray-400 text-xs">Due in 3 days</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Demo -->
+                <div id="ai-demo" class="demo-content p-8 h-full overflow-auto hidden">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-white mb-2">AI Business Assistant</h1>
+                        <p class="text-gray-300">Your intelligent business companion</p>
+                    </div>
+
+                    <!-- Chat Interface -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 h-96 flex flex-col">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-robot text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-bold">FlowSuite AI</div>
+                                <div class="text-gray-300 text-sm">Online and ready to help</div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto space-y-4 mb-6">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-robot text-white text-sm"></i>
+                                </div>
+                                <div class="bg-white/20 rounded-lg p-4">
+                                    <div class="text-white">Hello! I'm your AI business assistant. I've analyzed your workflow and found 3 opportunities to save you 15 hours per week. Would you like me to show you?</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-user text-white text-sm"></i>
+                                </div>
+                                <div class="bg-indigo-600 rounded-lg p-4">
+                                    <div class="text-white">Yes, please show me the automation opportunities!</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-robot text-white text-sm"></i>
+                                </div>
+                                <div class="bg-white/20 rounded-lg p-4">
+                                    <div class="text-white mb-2">Great! Here are your top automation opportunities:</div>
+                                    <div class="space-y-2">
+                                        <div class="bg-white/10 rounded p-2">
+                                            <div class="text-white font-semibold text-sm">1. Email Management (8 hrs/week)</div>
+                                            <div class="text-gray-300 text-xs">Auto-sort, respond to common queries, schedule follow-ups</div>
+                                        </div>
+                                        <div class="bg-white/10 rounded p-2">
+                                            <div class="text-white font-semibold text-sm">2. Invoice Generation (4 hrs/week)</div>
+                                            <div class="text-gray-300 text-xs">Auto-create and send invoices based on project completion</div>
+                                        </div>
+                                        <div class="bg-white/10 rounded p-2">
+                                            <div class="text-white font-semibold text-sm">3. Task Assignment (3 hrs/week)</div>
+                                            <div class="text-gray-300 text-xs">AI assigns tasks based on team availability and skills</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-3">
+                            <input type="text" placeholder="Ask me anything about your business..." class="flex-1 bg-white/20 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-indigo-400">
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showDemo(section) {
+            // Hide all demo content
+            const demos = document.querySelectorAll('.demo-content');
+            demos.forEach(demo => demo.classList.add('hidden'));
+            
+            // Show selected demo
+            document.getElementById(section + '-demo').classList.remove('hidden');
+            
+            // Update navigation
+            const navs = document.querySelectorAll('.demo-nav');
+            navs.forEach(nav => {
+                nav.classList.remove('bg-indigo-600', 'text-white');
+                nav.classList.add('hover:bg-gray-700');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            event.target.classList.remove('hover:bg-gray-700');
+        }
+
+        // Initialize with dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            showDemo('dashboard');
+        });
+    </script>
+</body>
+</html>

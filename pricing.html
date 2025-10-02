@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - FlowSuite AI Business Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pricing-card { transition: all 0.3s ease; border: 2px solid transparent; }
+        .pricing-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .pricing-card.featured { border-color: #667eea; transform: scale(1.05); }
+        .feature-check { color: #10b981; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">FlowSuite</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="features.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Features</a>
+                        <a href="pricing.html" class="text-indigo-600 px-3 py-2 text-sm font-medium">Pricing</a>
+                        <a href="demo.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Demo</a>
+                        <button onclick="location.href='#plans'" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-indigo-50 to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-black text-gray-900 mb-6">
+                Simple, Transparent
+                <span class="gradient-text">Pricing</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                Choose the perfect plan for your business. All plans include our core automation features and 24/7 support.
+            </p>
+            <div class="flex justify-center items-center space-x-4 mb-8">
+                <span class="text-gray-600">Monthly</span>
+                <button class="relative inline-flex h-6 w-11 items-center rounded-full bg-indigo-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                    <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+                </button>
+                <span class="text-gray-600">Yearly <span class="text-green-600 text-sm font-semibold">(Save 20%)</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section id="plans" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$49<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Perfect for solopreneurs and small teams</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Up to 5 users</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Basic automation workflows</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">CRM & contact management</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Invoicing & payments</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Project management</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Basic reporting</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Email support</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="subscribe('starter')" class="w-full border-2 border-gray-300 text-gray-700 py-4 rounded-xl font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-colors">
+                        Subscribe Now
+                    </button>
+                </div>
+
+                <!-- Professional Plan (Most Popular) -->
+                <div class="pricing-card featured bg-white p-8 rounded-2xl shadow-2xl">
+                    <div class="text-center mb-8">
+                        <div class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                            MOST POPULAR
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Professional</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$99<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">For growing businesses and teams</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Up to 20 users</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Advanced automation workflows</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">AI business assistant</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Smart CRM with lead scoring</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Advanced invoicing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Project templates</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Advanced analytics & reports</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">Priority support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check feature-check mr-3"></i>
+                            <span class="text-gray-700">50

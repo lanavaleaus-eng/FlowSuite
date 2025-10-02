@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowSuite Autonomous - Self-Growing AI Business Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .feature-icon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .pricing-card { border: 2px solid transparent; transition: all 0.3s ease; }
+        .pricing-card:hover { border-color: #667eea; }
+        .testimonial-card { background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); }
+        #vanta-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .content-overlay { position: relative; z-index: 1; }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .autonomous-badge { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">FlowSuite</h1>
+                    </div>
+                    <div class="ml-4 autonomous-badge text-white px-3 py-1 rounded-full text-xs font-bold">
+                        AUTONOMOUS
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#features" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Features</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Pricing</a>
+                        <a href="#autonomous" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Autonomous</a>
+                        <button onclick="startAutonomousTrial()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Start Free Trial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden">
+        <div id="vanta-bg"></div>
+        <div class="content-overlay max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <span class="autonomous-badge text-white px-6 py-2 rounded-full text-lg font-bold">
+                        <i class="fas fa-robot mr-2"></i>100% AUTONOMOUS
+                    </span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                    The Business That
+                    <span class="gradient-text">Runs Itself</span>
+                    with AI
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    The world's first autonomous business platform. No phone calls, no manual work, no human intervention. AI acquires customers, manages operations, and grows your revenue 24/7.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button onclick="startAutonomousTrial()" class="bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-indigo-700 transition-all transform hover:scale-105 shadow-lg">
+                        Start Autonomous Trial
+                    </button>
+                    <button onclick="seeAutonomousDemo()" class="border-2 border-gray-300 text-gray-300 px-8 py-4 rounded-xl text-lg font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-all">
+                        See It Run Itself
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-green-400">24/7</div>
+                        <div class="text-sm text-gray-300">Autonomous Operation</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-blue-400">0</div>
+                        <div class="text-sm text-gray-300">Human Intervention</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-purple-400">95%</div>
+                        <div class="text-sm text-gray-300">Automation Rate</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-yellow-400">∞</div>
+                        <div class="text-sm text-gray-300">Scaling Potential</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autonomous Features Section -->
+    <section id="autonomous" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    How It
+                    <span class="gradient-text">Works Autonomously</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our AI engine handles every aspect of business operations, from customer acquisition to revenue growth.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-search text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI Customer Discovery</h3>
+                    <p class="text-gray-600 text-sm">Our AI identifies and targets potential customers across the web, creating personalized outreach campaigns.</p>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-rocket text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Self-Service Onboarding</h3>
+                    <p class="text-gray-600 text-sm">Users start trials instantly without phone calls. AI guides them through setup and shows immediate value.</p>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI Business Operations</h3>
+                    <p class="text-gray-600 text-sm">The platform manages CRM, projects, invoicing, and analytics automatically based on user behavior.</p>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Autonomous Growth</h3>
+                    <p class="text-gray-600 text-sm">AI optimizes pricing, upsells customers, reduces churn, and scales marketing campaigns automatically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autonomous Demo Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                    Watch It
+                    <span class="gradient-text">Run Itself</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    See the autonomous business platform in action. No human intervention required.
+                </p>
+            </div>
+            
+            <div class="bg-gray-800 rounded-3xl shadow-2xl p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold text-white mb-6">Live Autonomous Dashboard</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-user-plus text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">AI Acquiring Customers</h4>
+                                    <p class="text-gray-300 text-sm">Finding and converting prospects automatically</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-cogs text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Self-Service Onboarding</h4>
+                                    <p class="text-gray-300 text-sm">Users activating without human contact</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-chart-bar text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Revenue Growing</h4>
+                                    <p class="text-gray-300 text-sm">AI optimizing pricing and upselling</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="startAutonomousTrial()" class="mt-8 bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-indigo-700 transition-all transform hover:scale-105">
+                            Start Your Autonomous Business
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <div class="bg-gray-900 rounded-2xl p-6 shadow-2xl border border-gray-700">
+                            <div class="flex items-center mb-4">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full pulse"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full pulse"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full pulse"></div>
+                                </div>
+                                <div class="ml-4 text-gray-400 text-sm">autonomous.flowsuite.ai</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-green-600 rounded-lg p-4 text-center">
+                                    <div class="text-white text-2xl font-bold">247</div>
+                                    <div class="text-green-200 text-xs">New Trials Today</div>
+                                </div>
+                                <div class="bg-blue-600 rounded-lg p-4 text-center">
+                                    <div class="text-white text-2xl font-bold">$12.4K</div>
+                                    <div class="text-blue-200 text-xs">Revenue Generated</div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-gray-800 rounded-lg p-3">
+                                    <div class="text-green-400 text-sm mb-1">🤖 AI Activity Log</div>
+                                    <div class="text-white text-xs">Acquired 23 new leads from LinkedIn automation</div>
+                                </div>
+                                <div class="bg-gray-800 rounded-lg p-3">
+                                    <div class="text-blue-400 text-sm mb-1">📈 Growth Metrics</div>
+                                    <div class="text-white text-xs">Converted 15 trials to paid customers automatically</div>
+                                </div>
+                                <div class="bg-gray-800 rounded-lg p-3">
+                                    <div class="text-purple-400 text-sm mb-1">🎯 Optimization</div>
+                                    <div class="text-white text-xs">AI adjusted pricing for 47 customers, +$2,340 MRR</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    Everything You Need for an
+                    <span class="gradient-text">Autonomous Business</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    All the tools and automation you need to run a completely hands-off business operation.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- AI Customer Acquisition -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">AI Customer Acquisition</h3>
+                    <p class="text-gray-600 mb-6">Our AI identifies your ideal customers, creates personalized campaigns, and converts them automatically without any manual outreach.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated lead generation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Personalized outreach campaigns</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Social media automation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Content marketing AI</li>
+                    </ul>
+                </div>
+
+                <!-- Self-Service Onboarding -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Self-Service Onboarding</h3>
+                    <p class="text-gray-600 mb-6">Customers start trials instantly without phone calls. AI guides them through setup and shows immediate value.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Instant trial activation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>AI-guided setup wizard</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Progress tracking</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Quick value demonstration</li>
+                    </ul>
+                </div>
+
+                <!-- Autonomous Operations -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Autonomous Operations</h3>
+                    <p class="text-gray-600 mb-6">AI manages your entire business operation - CRM, projects, invoicing, analytics - based on user behavior and patterns.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Smart CRM management</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated project workflows</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Intelligent invoicing</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Predictive analytics</li>
+                    </ul>
+                </div>
+
+                <!-- AI Support -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-comments text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">AI-Powered Support</h3>
+                    <p class="text-gray-600 mb-6">24/7 intelligent chatbot handles customer questions, provides assistance, and escalates complex issues automatically.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>24/7 availability</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Natural language processing</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Instant responses</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Smart escalation</li>
+                    </ul>
+                </div>
+
+                <!-- Revenue Optimization -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Revenue Optimization</h3>
+                    <p class="text-gray-600 mb-6">AI continuously optimizes pricing, upsells customers, reduces churn, and maximizes lifetime value automatically.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Dynamic pricing optimization</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated upselling</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Churn prediction & prevention</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Revenue maximization</li>
+                    </ul>
+                </div>
+
+                <!-- Growth Loops -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-sync-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Self-Growing System</h3>
+                    <p class="text-gray-600 mb-6">Built-in viral loops, referral programs, and network effects that cause the business to grow exponentially over time.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated referral programs</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Viral growth mechanisms</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Network effects</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Exponential growth loops</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    Autonomous
+                    <span class="gradient-text">Business Plans</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Choose your level of autonomy. All plans include AI-powered customer acquisition and self-service operations.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Autonomous Starter -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Autonomous Starter</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$99<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Perfect for starting your autonomous journey</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">AI customer acquisition</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Self-service onboarding</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Basic automation workflows</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">AI chatbot support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Up to 100 customers</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Email support</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="startAutonomousTrial('starter')" class="w-full border-2 border-gray-300 text-gray-700 py-4 rounded-xl font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-colors">
+                        Start Autonomous Trial
+                    </button>
+                </div>
+
+                <!-- Autonomous Professional (Most Popular) -->
+                <div class="pricing-card featured bg-white p-8 rounded-2xl shadow-2xl">
+                    <div class="text-center mb-8">
+                        <div class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                            MOST POPULAR
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Autonomous Professional</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$199<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">For serious autonomous business growth</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Advanced AI acquisition</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Revenue optimization AI</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Growth automation</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Advanced AI support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Up to 500 customers</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Priority AI support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Custom integrations</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="startAutonomousTrial('professional')" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">
+                        Start Autonomous Trial
+                    </button>
+                </div>
+
+                <!-- Autonomous Enterprise -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Autonomous Enterprise</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$399<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Maximum autonomy and scale</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Enterprise AI acquisition</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Advanced revenue optimization</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Unlimited growth automation</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Enterprise AI support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Unlimited customers</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Dedicated AI infrastructure</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Custom AI development</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="startAutonomousTrial('enterprise')" class="w-full border-2 border-gray-300 text-gray-700 py-4 rounded-xl font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    Autonomous Success
+                    <span class="gradient-text">Stories</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See how entrepreneurs are building autonomous businesses with FlowSuite.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face" alt="CEO" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Alex Chen</h4>
+                            <p class="text-gray-600 text-sm">Digital Agency Owner</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"I haven't touched my business operations in 6 months. FlowSuite's AI acquired 200+ clients and grew my revenue by 340% completely autonomously. It's like having a full team that never sleeps."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=64&h=64&fit=crop&crop=face" alt="Founder" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Sarah Mitchell</h4>
+                            <p class="text-gray-600 text-sm">SaaS Entrepreneur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The autonomous features are incredible. My business runs itself while I focus on product development. The AI even optimized our pricing and increased MRR by 180% without any input from me."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face" alt="Director" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Marcus Rodriguez</h4>
+                            <p class="text-gray-600 text-sm">E-commerce Owner</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"I was skeptical about 'autonomous business' but FlowSuite delivered. The AI marketing engine brought in customers, the onboarding was seamless, and revenue keeps growing. Best investment I've made."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-indigo-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                Ready to Own an Autonomous Business?
+            </h2>
+            <p class="text-xl text-indigo-200 mb-8 max-w-2xl mx-auto">
+                Join the revolution of entrepreneurs who own businesses that run themselves. Start your autonomous journey today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="startAutonomousTrial()" class="bg-white text-indigo-600 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+                    Start Autonomous Trial
+                </button>
+                <button onclick="seeAutonomousDemo()" class="border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white hover:text-indigo-600 transition-all">
+                    See Autonomous Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold gradient-text mb-4">FlowSuite Autonomous</h3>
+                <p class="text-gray-400 mb-6">The world's first completely autonomous business platform</p>
+                <p class="text-gray-500 text-sm">© 2024 FlowSuite Autonomous. All rights reserved. Built with AI for the future of business.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Autonomous Trial Modal -->
+    <div id="autonomousModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+            <div class="text-center mb-6">
+                <div class="autonomous-badge text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block">
+                    <i class="fas fa-robot mr-2"></i>AUTONOMOUS ACTIVATION
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Start Your Autonomous Business</h3>
+                <p class="text-gray-600">Experience true business automation with our 14-day autonomous trial</p>
+            </div>
+            <div class="space-y-4">
+                <button onclick="activateAutonomousTrial()" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">
+                    <i class="fas fa-rocket mr-2"></i>Activate Autonomous Trial
+                </button>
+                <button onclick="closeAutonomousModal()" class="w-full border-2 border-gray-300 text-gray-700 py-3 rounded-xl font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-colors">
+                    <i class="fas fa-calendar mr-2"></i>Schedule Autonomous Demo
+                </button>
+                <button onclick="closeAutonomousModal()" class="w-full text-gray-500 py-2 text-sm hover:text-gray-700 transition-colors">
+                    Maybe Later
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x667eea,
+            backgroundColor: 0x0f172a,
+            points: 8.00,
+            maxDistance: 25.00,
+            spacing: 18.00
+        });
+
+        // Autonomous modal functions
+        function startAutonomousTrial() {
+            document.getElementById('autonomousModal').classList.remove('hidden');
+        }
+
+        function closeAutonomousModal() {
+            document.getElementById('autonomousModal').classList.add('hidden');
+        }
+
+        function seeAutonomousDemo() {
+            alert('🤖 Autonomous Demo Loading...\n\nAI is preparing a personalized demonstration of how FlowSuite runs completely autonomously. No human intervention required!');
+        }
+
+        function activateAutonomousTrial() {
+            alert('🚀 AUTONOMOUS TRIAL ACTIVATED!\n\n✅ AI customer acquisition engine starting...\n✅ Self-service onboarding configured...\n✅ Automated marketing campaigns launching...\n✅ Revenue optimization AI initializing...\n\nYour autonomous business will be operational within 24 hours. No action required!');
+            closeAutonomousModal();
+        }
+
+        // Smooth scroll functions
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('autonomousModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAutonomousModal();
+            }
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Autonomous activity simulation
+        setInterval(function() {
+            const activities = [
+                "AI acquired 3 new customers from LinkedIn",
+                "Automated onboarding completed for 5 users",
+                "Revenue optimization AI increased MRR by $1,247",
+                "Chatbot resolved 23 customer inquiries",
+                "Content AI published 2 new blog posts",
+                "Referral program generated 7 new trials"
+            ];
+            
+            const randomActivity = activities[Math.floor(Math.random() * activities.length)];
+            console.log('🤖 Autonomous Activity:', randomActivity);
+        }, 30000); // Log activity every 30 seconds
+    </script>
+</body>
+</html>

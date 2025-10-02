@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - FlowSuite AI Business Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">FlowSuite</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="features.html" class="text-indigo-600 px-3 py-2 text-sm font-medium">Features</a>
+                        <a href="pricing.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Pricing</a>
+                        <a href="demo.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Demo</a>
+                        <button onclick="startTrial()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Start Trial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-indigo-50 to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-black text-gray-900 mb-6">
+                Powerful Features for
+                <span class="gradient-text">Every Business</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                Discover how FlowSuite's comprehensive feature set can transform your business operations and save you 20+ hours per week.
+            </p>
+        </div>
+    </section>
+
+    <!-- Feature Categories -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- AI & Automation -->
+            <div class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black text-gray-900 mb-4">AI & Automation</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Harness the power of artificial intelligence to automate repetitive tasks and gain valuable business insights.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-robot text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">AI Business Assistant</h3>
+                        <p class="text-gray-600 mb-6">Your personal AI companion that handles emails, schedules meetings, and provides intelligent business recommendations.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Natural language processing</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Email automation</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Smart scheduling</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Business insights</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-cogs text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Workflow Automation</h3>
+                        <p class="text-gray-600 mb-6">Create intelligent workflows that automatically handle repetitive tasks and complex business processes.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Visual workflow builder</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Trigger-based actions</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Conditional logic</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Multi-step automations</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Predictive Analytics</h3>
+                        <p class="text-gray-600 mb-6">Get ahead of the curve with AI-powered predictions about sales, cash flow, and business performance.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Sales forecasting</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Cash flow predictions</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Trend analysis</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Risk assessment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRM & Sales -->
+            <div class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black text-gray-900 mb-4">CRM & Sales Management</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Manage your customer relationships and sales pipeline with intelligent automation and insights.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart CRM</h3>
+                        <p class="text-gray-600 mb-6">Automatically organize contacts, track interactions, and enrich customer data with AI-powered insights.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Contact auto-enrichment</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Interaction tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Lead scoring</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Relationship insights</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-funnel-dollar text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Sales Pipeline</h3>
+                        <p class="text-gray-600 mb-6">Visualize and manage your sales process with AI-powered deal tracking and forecasting.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Visual pipeline</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Deal tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Revenue forecasting</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Conversion analytics</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-green-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-handshake text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Lead Management</h3>
+                        <p class="text-gray-600 mb-6">Capture, nurture, and convert leads with intelligent automation and personalized follow-ups.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Lead capture forms</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated nurturing</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Lead qualification</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Assignment rules</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Management -->
+            <div class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black text-gray-900 mb-4">Project Management</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Streamline your project workflows with AI-powered task management and team collaboration tools.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-tasks text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Task Management</h3>
+                        <p class="text-gray-600 mb-6">AI-powered task prioritization, assignment, and tracking for maximum team productivity.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>AI task prioritization</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Smart assignment</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Progress tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Deadline management</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Team Collaboration</h3>
+                        <p class="text-gray-600 mb-6">Seamless team communication and collaboration with real-time updates and file sharing.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Real-time messaging</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>File sharing</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Activity feeds</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Team calendars</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-bar text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Project Analytics</h3>
+                        <p class="text-gray-600 mb-6">Comprehensive project insights with performance metrics and productivity analysis.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Performance metrics</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Time tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Budget tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Team productivity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Management -->
+            <div class="mb-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black text-gray-900 mb-4">Financial Management</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Take control of your finances with automated invoicing, expense tracking, and financial reporting.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-file-invoice-dollar text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Invoicing</h3>
+                        <p class="text-gray-600 mb-6">Automated invoice generation, sending, and tracking with payment reminders and reconciliation.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Auto-invoice generation</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Payment tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated reminders</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Payment reconciliation</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-calculator text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Expense Tracking</h3>
+                        <p class="text-gray-600 mb-6">Automatically track and categorize business expenses with AI-powered receipt processing.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Receipt scanning</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Auto-categorization</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Expense approval</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Tax preparation</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-pie text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Financial Reports</h3>
+                        <p class="text-gray-600 mb-6">Generate comprehensive financial reports and analytics with real-time business insights.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Profit & loss reports</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Cash flow analysis</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Tax reports</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Custom dashboards</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrations -->
+            <div class="text-center">
+                <h2 class="text-4xl font-black text-gray-900 mb-8">200+ Integrations</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
+                    Connect FlowSuite with your favorite tools and services for a seamless workflow experience.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                        <i class="fab fa-google text-4xl text-blue-500"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                        <i class="fab fa-slack text-4xl text-purple-500"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                        <i class="fab fa-microsoft text-4xl text-blue-600"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                        <i class="fab fa-zoom text-4xl text-blue-500"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                        <i class="fab fa-stripe text-4xl text-indigo-500"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                        <i class="fas fa-plus text-4xl text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-indigo-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                Ready to Experience These Features?
+            </h2>
+            <p class="text-xl text-indigo-200 mb-8 max-w-2xl mx-auto">
+                Start your free trial today and see how FlowSuite can transform your business operations.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="startTrial()" class="bg-white text-indigo-600 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+                    Start Free Trial
+                </button>
+                <a href="demo.html" class="border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white hover:text-indigo-600 transition-all">
+                    Try Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold gradient-text mb-4">FlowSuite</h3>
+                <p class="text-gray-400 mb-6">AI-powered business automation for the modern entrepreneur</p>
+                <p class="text-gray-500 text-sm">© 2024 FlowSuite. All rights reserved. Built with passion for business growth.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function startTrial() {
+            alert('Trial started! Redirecting to signup page...');
+        }
+    </script>
+</body>
+</html>

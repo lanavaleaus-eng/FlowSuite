@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowSuite - AI Business Automation Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.birds.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-bg { background: linear-gradient(135deg, #f8f6f0 0%, #e8e4dc 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .feature-icon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .pricing-card { border: 2px solid transparent; transition: all 0.3s ease; }
+        .pricing-card:hover { border-color: #667eea; }
+        .testimonial-card { background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); }
+        #vanta-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .content-overlay { position: relative; z-index: 1; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-text">FlowSuite</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#features" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Features</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Pricing</a>
+                        <a href="#testimonials" class="text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Testimonials</a>
+                        <button onclick="scrollToFeatures()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden">
+        <div id="vanta-bg"></div>
+        <div class="content-overlay max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-black text-gray-900 mb-6 leading-tight">
+                    Automate Your
+                    <span class="gradient-text">Entire Business</span>
+                    with AI
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    The all-in-one business automation platform that combines CRM, project management, invoicing, and AI-powered workflows. Save 20+ hours per week and scale your business faster.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button class="bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-indigo-700 transition-all transform hover:scale-105 shadow-lg">
+                        Get Started
+                    </button>
+                    <button onclick="scrollToFeatures()" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-xl text-lg font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-all">
+                        Watch Demo
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">20+</div>
+                        <div class="text-sm text-gray-600">Hours Saved/Week</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">500+</div>
+                        <div class="text-sm text-gray-600">Active Users</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">99.9%</div>
+                        <div class="text-sm text-gray-600">Uptime</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">24/7</div>
+                        <div class="text-sm text-gray-600">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    Everything You Need to
+                    <span class="gradient-text">Run Your Business</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Stop juggling multiple apps. FlowSuite combines all your essential business tools into one powerful, AI-driven platform.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- CRM Feature -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart CRM</h3>
+                    <p class="text-gray-600 mb-6">AI-powered customer relationship management that automatically organizes contacts, tracks interactions, and predicts customer needs.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Contact auto-enrichment</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Interaction tracking</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Deal pipeline management</li>
+                    </ul>
+                </div>
+
+                <!-- Project Management -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tasks text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Project Automation</h3>
+                    <p class="text-gray-600 mb-6">Intelligent project management with automated workflows, task assignments, and progress tracking.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>AI task prioritization</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated workflows</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Team collaboration</li>
+                    </ul>
+                </div>
+
+                <!-- Invoicing -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-file-invoice-dollar text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Invoicing</h3>
+                    <p class="text-gray-600 mb-6">Automated invoicing with payment tracking, reminders, and financial reporting. Get paid faster.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Auto-invoice generation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Payment reminders</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Financial analytics</li>
+                    </ul>
+                </div>
+
+                <!-- AI Assistant -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">AI Assistant</h3>
+                    <p class="text-gray-600 mb-6">Your personal AI business assistant that handles emails, schedules meetings, and provides insights.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Email automation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Meeting scheduling</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Business insights</li>
+                    </ul>
+                </div>
+
+                <!-- Analytics -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Analytics</h3>
+                    <p class="text-gray-600 mb-6">Real-time business intelligence with predictive analytics and automated reporting.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Real-time dashboards</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Predictive insights</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Automated reports</li>
+                    </ul>
+                </div>
+
+                <!-- Integrations -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-plug text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">200+ Integrations</h3>
+                    <p class="text-gray-600 mb-6">Connect with your favorite tools and services. Everything syncs automatically.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Google Workspace</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Slack & Teams</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Popular apps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    See FlowSuite in
+                    <span class="gradient-text">Action</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Experience how FlowSuite can transform your business operations in minutes.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-6">Try Our Interactive Demo</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-mouse-pointer text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Click to Explore</h4>
+                                    <p class="text-gray-600 text-sm">Interactive product tour</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-play text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Watch Demo Video</h4>
+                                    <p class="text-gray-600 text-sm">See real workflows in action</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-calendar text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Book Live Demo</h4>
+                                    <p class="text-gray-600 text-sm">Personal walkthrough</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="scrollToFeatures()" class="mt-8 bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-indigo-700 transition-all transform hover:scale-105">
+                            Start Exploring Now
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <div class="bg-gray-900 rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center mb-4">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <div class="ml-4 text-gray-400 text-sm">flowsuite.ai</div>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                                <div class="text-green-400 text-sm mb-2">$ AI Assistant: Ready to help!</div>
+                                <div class="text-white text-sm">I've analyzed your workflow and found 3 automation opportunities that could save you 15 hours per week.</div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div class="bg-indigo-600 rounded-lg p-3">
+                                    <div class="text-white text-lg font-bold">47</div>
+                                    <div class="text-indigo-200 text-xs">Active Tasks</div>
+                                </div>
+                                <div class="bg-green-600 rounded-lg p-3">
+                                    <div class="text-white text-lg font-bold">$12.4K</div>
+                                    <div class="text-green-200 text-xs">Revenue</div>
+                                </div>
+                                <div class="bg-purple-600 rounded-lg p-3">
+                                    <div class="text-white text-lg font-bold">89%</div>
+                                    <div class="text-purple-200 text-xs">Efficiency</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    Simple, Transparent
+                    <span class="gradient-text">Pricing</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Choose the perfect plan for your business. All plans include our core automation features.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$49<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Perfect for solopreneurs</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Up to 5 users</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Basic automation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>CRM & invoicing</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Email support</li>
+                    </ul>
+                    <button class="w-full border-2 border-gray-300 text-gray-700 py-3 rounded-xl font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-colors">
+                        Subscribe Now
+                    </button>
+                </div>
+
+                <!-- Professional Plan (Most Popular) -->
+                <div class="pricing-card bg-indigo-600 text-white p-8 rounded-2xl shadow-2xl transform scale-105">
+                    <div class="text-center mb-8">
+                        <div class="bg-yellow-400 text-indigo-900 px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">MOST POPULAR</div>
+                        <h3 class="text-2xl font-bold mb-2">Professional</h3>
+                        <div class="text-4xl font-black mb-2">$99<span class="text-lg font-normal opacity-80">/mo</span></div>
+                        <p class="opacity-80">For growing businesses</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Up to 20 users</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Advanced automation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>AI assistant</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Priority support</li>
+                    </ul>
+                    <button class="w-full bg-white text-indigo-600 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors">
+                        Subscribe Now
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                        <div class="text-4xl font-black text-gray-900 mb-2">$199<span class="text-lg font-normal text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">For large teams</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Unlimited users</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Custom integrations</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Dedicated support</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Custom training</li>
+                    </ul>
+                    <button class="w-full border-2 border-gray-300 text-gray-700 py-3 rounded-xl font-semibold hover:border-indigo-600 hover:text-indigo-600 transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+                    Trusted by
+                    <span class="gradient-text">Business Leaders</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See how FlowSuite is transforming businesses across industries.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face" alt="CEO" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Marcus Chen</h4>
+                            <p class="text-gray-600 text-sm">CEO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"FlowSuite saved us 25 hours per week and increased our revenue by 40% in just 3 months. The AI automation is incredible."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=64&h=64&fit=crop&crop=face" alt="Founder" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Sarah Johnson</h4>
+                            <p class="text-gray-600 text-sm">Founder, Creative Agency</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The best business investment we've made. Our team productivity increased by 60% and client satisfaction is at an all-time high."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face" alt="Director" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">David Rodriguez</h4>
+                            <p class="text-gray-600 text-sm">Director, Growth Labs</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"FlowSuite's AI assistant handles 80% of our routine tasks. Our team can now focus on strategic growth initiatives."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-indigo-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                Ready to Transform Your Business?
+            </h2>
+            <p class="text-xl text-indigo-200 mb-8 max-w-2xl mx-auto">
+                Join 500+ businesses already using FlowSuite to automate their operations and scale faster.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-indigo-600 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+                    Subscribe Now
+                </button>
+                <a href="demo.html" class="border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white hover:text-indigo-600 transition-all">
+                    Watch Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold gradient-text mb-4">FlowSuite</h3>
+                <p class="text-gray-400 mb-6">AI-powered business automation for the modern entrepreneur</p>
+                <p class="text-gray-500 text-sm">© 2024 FlowSuite. All rights reserved. Built with passion for business growth.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.BIRDS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            backgroundColor: 0xf8f6f0,
+            color1: 0x667eea,
+            color2: 0x764ba2,
+            birdSize: 1.20,
+            wingSpan: 25.00,
+            speedLimit: 3.00,
+            separation: 20.00,
+            alignment: 20.00,
+            cohesion: 20.00,
+            quantity: 3.00
+        });
+
+        // Smooth scroll functions
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
